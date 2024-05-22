@@ -112,5 +112,10 @@ Disk Usage Warning:
 Найдите и удалите ненужные файлы.
 Рассмотрите возможность увеличения дискового пространства или переноса данных.
 
+**Настройте виртуальный принтер с помощью CUPS для возможности печати документов на Linux-систему на сервере BR-SRV**
+![image](https://github.com/NylonCS/demo2024/assets/44722000/592edf39-90fc-4012-8e3e-2285f8c520a3)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/97bd1bf4-288e-490b-b109-7070c67a41aa)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/eb633e27-c0c3-4027-90eb-49c03f7db18b)
+
 
 ![c2b1f555-b36b-407c-93f6-4089298eaf72 копия](https://github.com/NylonCS/demo2024/assets/44722000/a670ae91-320b-4cd2-923e-0e065c626bfa)
