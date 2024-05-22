@@ -1,5 +1,8 @@
 Короче: NAT, iperf3, DHCP, DNS области (без настройки), urbackup, FRR(туннели eigrp), файерволл !ВСЕ ЕСТЬ НА ГИТХАБЕ! ([Кликабельно](https://github.com/ItsLiventsev/NetSys_Demo_2024))
 
+если порт у SSH 2222 не работает, ставим 2020
+
+!hq-ad настроить профиль юзер, хостнейм и айпиадреса
 
 https://docs.google.com/document/d/1WT_bEKFS1paJ_SWBPdON515UEOWF0kHbe-BEETG0rvw/edit
 
