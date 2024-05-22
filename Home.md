@@ -96,29 +96,73 @@ log level = 3
 Логи подключения можно будет найти в /var/log/samba/.
 
 Мониторинг подключений с помощью Webmin:
-
 Перейдите в System -> System Logs.
 Настройте отслеживание и просмотр логов Samba.
 План действий при получении предупреждений
-CPU Load Warning:
 
+CPU Load Warning:
 Проверьте текущие процессы с помощью top или htop.
 Определите ресурсоемкие процессы и примите меры по их оптимизации или перезапуску.
-Memory Usage Warning:
 
+Memory Usage Warning:
 Проверьте использование памяти с помощью free -m или htop.
 Оцените процессы, потребляющие много памяти, и примите меры по их оптимизации или перезапуску.
 Рассмотрите возможность увеличения оперативной памяти.
-Disk Usage Warning:
 
+Disk Usage Warning:
 Проверьте использование диска с помощью df -h.
 Найдите и удалите ненужные файлы.
 Рассмотрите возможность увеличения дискового пространства или переноса данных.
+
 
 **Настройте виртуальный принтер с помощью CUPS для возможности печати документов на Linux-систему на сервере BR-SRV**
 ![image](https://github.com/NylonCS/demo2024/assets/44722000/592edf39-90fc-4012-8e3e-2285f8c520a3)
 ![image](https://github.com/NylonCS/demo2024/assets/44722000/97bd1bf4-288e-490b-b109-7070c67a41aa)
 ![image](https://github.com/NylonCS/demo2024/assets/44722000/eb633e27-c0c3-4027-90eb-49c03f7db18b)
+
+
+**Сконфигурируйте веб-сервер LMS Nginx на сервере:**
+**a. На главной странице должен отображаться номера места**
+**b. Используйте базу данных mySQL**
+**c. Создайте пользователей в соответствии с таблцией, пароли у всех пользователей "P@ssw0rd"**
+![image](https://github.com/NylonCS/demo2024/assets/44722000/557bca95-6ce0-4a7a-8520-936b00314c7e)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/33c7bb98-8db9-4bfa-955f-cd83e5cb17fc)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/7ddae9d8-fabe-4eb8-b317-df04ec4af966)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/492b5d9a-e0a3-4aa3-9acb-e28cafa6a1c2)
+
+**Реализуйте файловый SMB или NFS(выбор обоснуйте) сервер**
+**a. Должны быть опубликованы общие папки по названиям:**
+**1. Branch Files - только для пользователя Branch admin**
+**2. Network - только для пользователя network admin**
+**3. Admin_Files - только для пользователя Admin**
+**b. Каждая папка должна монтироваться на всех серверах в папку /mnt/<name_folder> (например, /mnt/All_files) атоматически при входе доменного пользователя в систему и отключиться при его выходе из сессии. Монтироваться должны только доступные пользователю каталоги**
+
+![image](https://github.com/NylonCS/demo2024/assets/44722000/7551e938-0041-41f4-8f2e-159f4b0e1c49)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/a0749807-4d21-47d6-b240-1393b5db866f)
+`<pam_mount>
+    <volume user="branchadmin" fstype="cifs" server="BR-SRV" path="Branch_Files" mountpoint="/mnt/Branch_Files" options="username=branchadmin,domain=MYDOMAIN,uid=branchadmin,gid=branchadmin" />
+    <volume user="networkadmin" fstype="cifs" server="BR-SRV" path="Network" mountpoint="/mnt/Network" options="username=networkadmin,domain=MYDOMAIN,uid=networkadmin,gid=networkadmin" />
+    <volume user="admin" fstype="cifs" server="BR-SRV" path="Admin_Files" mountpoint="/mnt/Admin_Files" options="username=admin,domain=MYDOMAIN,uid=admin,gid=admin" />
+</pam_mount>`
+
+`#!/bin/bash
+
+if [ "$USER" == "branchadmin" ]; then
+    mkdir -p /mnt/Branch_Files
+    mount -t cifs //BR-SRV/Branch_Files /mnt/Branch_Files -o username=branchadmin,password=P@ssw0rd,domain=MYDOMAIN
+fi
+
+if [ "$USER" == "networkadmin" ]; then
+    mkdir -p /mnt/Network
+    mount -t cifs //BR-SRV/Network /mnt/Network -o username=networkadmin,password=P@ssw0rd,domain=MYDOMAIN
+fi
+
+if [ "$USER" == "admin" ]; then
+    mkdir -p /mnt/Admin_Files
+    mount -t cifs //BR-SRV/Admin_Files /mnt/Admin_Files -o username=admin,password=P@ssw0rd,domain=MYDOMAIN
+fi
+`
+![image](https://github.com/NylonCS/demo2024/assets/44722000/72337d4e-830e-4144-9d3a-b86162216117)
 
 
 ![c2b1f555-b36b-407c-93f6-4089298eaf72 копия](https://github.com/NylonCS/demo2024/assets/44722000/a670ae91-320b-4cd2-923e-0e065c626bfa)
