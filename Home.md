@@ -149,7 +149,6 @@ plaintext
 
 check system $HOST
   if
-![c2b1f555-b36b-407c-93f6-4089298eaf72 копия](https://github.com/NylonCS/demo2024/assets/44722000/db81fe3d-71fc-4eac-8037-49fa22625483)
  loadavg (1min) > 75% then exec "/usr/local/bin/monit_alert_handler.sh cpu 'Load average is above 75%'"
   if memory usage > 82% then exec "/usr/local/bin/monit_alert_handler.sh memory 'Memory usage is above 82%'"
   if filesystem rootfs usage > 83% then exec "/usr/local/bin/monit_alert_handler.sh disk 'Disk usage is above 83%'"
