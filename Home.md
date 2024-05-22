@@ -1,9 +1,7 @@
 Короче: NAT, iperf3, DHCP, DNS области (без настройки), urbackup, FRR(туннели eigrp), файерволл !ВСЕ ЕСТЬ НА ГИТХАБЕ! ([Кликабельно](https://github.com/ItsLiventsev/NetSys_Demo_2024))
 
 
-
-
-Короче: NAT, iperf3, DHCP, DNS области (без настройки), urbackup, FRR(туннели eigrp) !ВСЕ ЕСТЬ НА ГИТХАБЕ! ([Кликабельно](https://github.com/ItsLiventsev/NetSys_Demo_2024))
+https://docs.google.com/document/d/1WT_bEKFS1paJ_SWBPdON515UEOWF0kHbe-BEETG0rvw/edit
 
 
 iperf3
