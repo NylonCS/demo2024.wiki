@@ -245,4 +245,12 @@ CA проверяет и подписывает CSR, выдавая сертиф
 Скалируемость: Возможность легко добавлять новые устройства и сервисы с централизованным управлением сертификатами.
 
 
+**Настрйоте программный RAID 5 из дисков по 1ГБ, которые подключены к машине BR-SRV**
+![image](https://github.com/NylonCS/demo2024/assets/44722000/889cc259-658c-4897-a8fd-3862ef264513)
+`sudo mdadm --create --verbose /dev/md0 --level=5 --raid-devices=3 /dev/sdb1 /dev/sdc1 /dev/sdd1
+`
+![image](https://github.com/NylonCS/demo2024/assets/44722000/0a7209fa-89fb-457a-86d5-1eaf462fd788)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/34b05256-290c-448a-8a27-075e02f4be5b)
+
+
 ![c2b1f555-b36b-407c-93f6-4089298eaf72 копия](https://github.com/NylonCS/demo2024/assets/44722000/a670ae91-320b-4cd2-923e-0e065c626bfa)
