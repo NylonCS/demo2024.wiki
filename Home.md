@@ -165,4 +165,13 @@ fi
 ![image](https://github.com/NylonCS/demo2024/assets/44722000/72337d4e-830e-4144-9d3a-b86162216117)
 
 
+**Настройте Bacula на сервере с названием "HQ-SRV" для резервного копирования папки etc с "BR-SRV"**
+![image](https://github.com/NylonCS/demo2024/assets/44722000/c97d05c7-895d-47a9-99e8-010948e1c9af)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/4dd656e9-7bbb-44e7-812e-3c401cbae174)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/29d3c001-4c0f-4132-81df-0f3f49e14d99)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/94924d9f-748e-4f71-9ed3-52cbdba85c20)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/6b1c000c-9c9e-47ce-9aae-0296cea30b49)
+
+
+
 ![c2b1f555-b36b-407c-93f6-4089298eaf72 копия](https://github.com/NylonCS/demo2024/assets/44722000/a670ae91-320b-4cd2-923e-0e065c626bfa)
