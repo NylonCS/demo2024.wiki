@@ -200,6 +200,49 @@ fi
 Безопасность: Возможность использования шифрования для передачи журналов.
 Удобство в управлении: Простота в настройке и управлении благодаря модульной архитектуре и гибким настройкам.
 
+**Выполните настройку центра сертификации на базе HQ-SRV:**
+**a. Выдайте сертификаты для SSH**
+**b. Выдайте сертификаты для веб серверов**
+![image](https://github.com/NylonCS/demo2024/assets/44722000/d25022fb-7fee-428c-9e4f-8ba1d459a57a)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/c1adc63a-d935-4dd5-b60a-992dc6f8065d)
+![image](https://github.com/NylonCS/demo2024/assets/44722000/2fe45b51-92c0-49c9-8d55-804073feb270)
+`ssh-keygen -t rsa -b 2048 -f /etc/ssh/ssh_host_rsa_key
+sudo openssl req -new -key /etc/ssh/ssh_host_rsa_key -out /etc/ssh/ssh_host_rsa_key.csr -config /etc/ssl/myCA/openssl.cnf
+`
+`sudo openssl ca -config /etc/ssl/myCA/openssl.cnf \
+      -extensions usr_cert -days 365 \
+      -in /etc/ssh/ssh_host_rsa_key.csr -out /etc/ssh/ssh_host_rsa_key-cert.pub
+`
+
+![image](https://github.com/NylonCS/demo2024/assets/44722000/7ed1c9de-a158-468f-93b8-0dacd0e00c52)
+
+`sudo openssl genpkey -algorithm RSA -out /etc/ssl/private/web_server.key.pem -aes256
+sudo openssl req -new -key /etc/ssl/private/web_server.key.pem -out /etc/ssl/private/web_server.csr.pem -config /etc/ssl/myCA/openssl.cnf
+`
+
+`sudo openssl ca -config /etc/ssl/myCA/openssl.cnf \
+      -extensions server_cert -days 365 \
+      -in /etc/ssl/private/web_server.csr.pem -out /etc/ssl/certs/web_server.cert.pem
+`
+![image](https://github.com/NylonCS/demo2024/assets/44722000/6c5f5947-3937-4c63-a17d-26db461d30b1)
+Отчет о работе центра сертификации
+Как работает центр сертификации
+Создание корневого ключа и сертификата CA:
+CA генерирует корневой ключ и сертификат, который используется для подписи запросов на сертификаты (CSR) от клиентов и серверов.
+
+Генерация ключей и CSR для клиентов и серверов:
+На каждом сервере или клиенте генерируются ключи и создаются запросы на сертификаты, которые отправляются в CA.
+
+Подпись CSR с помощью CA:
+CA проверяет и подписывает CSR, выдавая сертификаты, которые затем используются для аутентификации и шифрования на клиентах и серверах.
+
+Использование сертификатов:
+Сертификаты устанавливаются и настраиваются на клиентах и серверах для SSH и веб-сервисов, обеспечивая безопасное соединение и аутентификацию.
+
+Преимущества использования CA
+Безопасность: Центральное управление сертификатами и ключами повышает безопасность.
+Управляемость: Легче управлять сертификатами из одного центра, чем вручную на каждом устройстве.
+Скалируемость: Возможность легко добавлять новые устройства и сервисы с централизованным управлением сертификатами.
 
 
 ![c2b1f555-b36b-407c-93f6-4089298eaf72 копия](https://github.com/NylonCS/demo2024/assets/44722000/a670ae91-320b-4cd2-923e-0e065c626bfa)
